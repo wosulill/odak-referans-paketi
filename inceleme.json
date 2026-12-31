@@ -21,9 +21,6 @@
       "base": "01-kamp",
       "still": "Orman sınırı, açık tarla ve su ayrı büyük lekeler. Alt ortadaki değirmen koyu ağaçların arasında açık zeminde duruyor.",
       "motion": "Yaklaşırken solda çatı kümeleri, sağda bal rengi tarla ve ortada su seçiliyor. Küçük beyaz iz suyu boydan boya kaplamıyor.",
-      "apply": "Mevcut çamların arasını düzensiz alt bitki kümeleriyle bağla. Ateş çevresinde toprak ve nefes alan çayır bırak. Sol kıyıdan çayıra uzanan bir görüş koridoru aç.",
-      "check": "Küçük resimde ateş ve boş alanı bul. Altıgen arazi veya tekne ekleme.",
-      "tests": "G1 · G3",
       "shots": [
         "video/dorf-1.jpg",
         "video/dorf-2.jpg",
@@ -56,9 +53,6 @@
       "base": "02-kiyi",
       "still": "Sol altta çarkın suya girdiği yerdeki açık iz, ortadaki koyu sudan ayrılıyor. Kıyı, taban ve yüzey farklı değerlerde.",
       "motion": "Açık kanalın ortasına ahşap destekler geliyor. Son karede ön yüzey yeşile dönmüş. Bu hızlı bir kurgu, gerçek inşa süresini vermez.",
-      "apply": "Sabit enli kum çizgisini bazı taşlarda kes. Kayaların etrafında iki kısa beyaz iz ve arkada sakin bir cep bırak. Suya teğet hareketi gerçek konum değişimiyle göster.",
-      "check": "Bir izi üç karede takip et. Yalnız boyu değişiyorsa yetersiz. Baraj ve akışkan simülasyonu gerekmiyor.",
-      "tests": "G3 · P1",
       "shots": [
         "video/timber-1.jpg",
         "video/timber-2.jpg",
@@ -91,9 +85,6 @@
       "base": "05-tarla",
       "still": "Açıklıkta iskelet, işçiler ve odun yığınları ayrı okunuyor. Beyaz çiçekler ön kenarda kümelenmiş, iş yolu temiz.",
       "motion": "Hasır şapkalı işçi çıplak toprakta kalıyor. Uzun sapı sağdan açıp ekine doğru süpürürken gövdesi dönüyor. Bu kesit hasat sonucunu göstermiyor.",
-      "apply": "Çiftçinin ayaklarını dış sıranın yanında tut. Çapayı iki elle kavrat. Yalnız temas eden sıra kımıldasın. Tekrarda bir sonraki sıraya yan adımla ilerlesin.",
-      "check": "Videoyu yavaşlat. Alet kendi başına dönmemeli. İşçi başakların içinden yürümemeli.",
-      "tests": "M1 · A1 · A2",
       "shots": [
         "video/foundation-1.jpg",
         "video/foundation-2.jpg",
@@ -126,9 +117,6 @@
       "base": "06-ev",
       "still": "Kıvrılan yol kayanın etrafından ön plandaki atölyenin kapısına bağlanıyor. Yapılar arasında okunabilir boşluklar var.",
       "motion": "Kütük yatay ve omuz üstünde. Gri parçalar iki kol arasında. Hareket yönü yol boyunca okunuyor. Varış ve çarpışma mantığı bu görüntüden bilinemez.",
-      "apply": "Köylü ahşabı omzunda getirir. İskeletin yanına bırakırken dizini büker, yük kısa bir an yerde kalır. Dönüşte kol salınımı geri gelir. Bu işlem yalnız görseldir.",
-      "check": "İki duraklatılmış kareden hangisinde işçinin yüklü olduğu anlaşılmalı. Ekonomi ve savaş sistemi alma.",
-      "tests": "C1 · M2 · A1",
       "shots": [
         "video/settlers-1.jpg",
         "video/settlers-2.jpg",
@@ -161,9 +149,6 @@
       "base": "08-ev",
       "still": "Saçak gölgesini, pencerenin duvar içindeki derinliğini ve avlu taşının kapı altına gelişini izle. Koyu köşeler ile güneş alan yüzler ayırt ediliyor.",
       "motion": "Yol duvara yaklaşır, kapı belirir, alt kısım kemerli açıklıklara dönüşür. Üstteki pencere ve çatı kalır. Görüntü etkileşimli cephe değişimini gösterir.",
-      "apply": "Odak evinde temel taşı, ahşap dikme, eşik ve kısa aşınmış patika aynı girişte birleşsin. İşçinin duracağı nokta bu kapıya göre belirlensin. Taşıma sonrası yeniden hesapla.",
-      "check": "Geçişi yakın planda incele. Havadaki saçak veya arkası kapalı kapı geçmez. Kemer biçimini kopyalama.",
-      "tests": "G2 · M2 · K06",
       "shots": [
         "video/tiny-1.jpg",
         "video/tiny-2.jpg",
@@ -196,9 +181,6 @@
       "base": "04-gece",
       "still": "Soğuk cepheler arasında küçük, farklı yoğunlukta pencere açıklıkları var. İnce çatı kenarları kuleyi arka plandan ayırıyor.",
       "motion": "Kısa ışık geçişinde üst kule ve sağdaki çatıların yüzleri farklı zamanlarda renk kazanıyor. Kule biçimi sabit. Bu kesit oyundaki gün süresini kanıtlamaz.",
-      "apply": "Bacayı, mahyayı ve rüzgâr değirmenini farklı yüksekliklerde tut. Gece pencereye sıcak malzeme ve yakındaki eşikte dar ışık ver. Kamp ateşinin üstünlüğünü koru.",
-      "check": "Renkleri azaltınca ev, değirmen ve kuyu seçiliyor mu? Her binaya pahalı dinamik ışık ekleme.",
-      "tests": "G1 · G2 · P1",
       "shots": [
         "video/town-1.jpg",
         "video/town-2.jpg",
@@ -231,9 +213,6 @@
       "base": "03-koy",
       "still": "Koyu kaya, üzerinde küçük açık yapı grubu ve geniş su. Solda ve altta boşluk, yapı seçimini kolaylaştırıyor.",
       "motion": "Alt araç çubuğundaki seçimden sonra yarı saydam alan ve yapı birlikte hareket ediyor. Arkadaki topoğrafya görünür kalıyor.",
-      "apply": "Yeni ağaç, duman ve gölgelerin yerleşim önizlemesini boğmasını önle. Yapının kapladığı alan ve yönü tek bakışta anlaşılsın. Harcanabilir kaynak yalnız emek.",
-      "check": "Kırmızı ve yeşil yanında metnin kaldığını kontrol et. Bu oyunun alan puanını alma.",
-      "tests": "K04 · K05",
       "shots": [
         "video/islands-1.jpg",
         "video/islands-2.jpg",
@@ -266,9 +245,6 @@
       "base": "03-koy",
       "still": "Ekranın ortasındaki parlak çizgi koyu zemin üzerinde tek bakışta takip ediliyor. Kontroller kenarda, ana harita açık.",
       "motion": "Sarı hedef üstündeki tek işaret küçülür, ardından çoklu işaretler görülür. 36,6 saniyeden sonrası farklı bir plana geçiyor.",
-      "apply": "Yerleşim engelini kısa bir sözcük ve belirgin sınırla göster. Seçim bitince işareti çek. Normal odak modunda köylülerin başına sürekli baloncuk koyma.",
-      "check": "Dokunarak seçim ve iptali dene. Arayüzü yeni bir görsel stile taşımak bu denemenin kapsamı dışında.",
-      "tests": "K01 · K05",
       "shots": [
         "video/mini-1.jpg",
         "video/mini-2.jpg",
@@ -286,7 +262,7 @@
       "name": "Foundation",
       "title": "Erfolgreicher Neuanfang • Erste Schritte & Grundlagen • Gameplay deutsch #01",
       "window": "09:45–10:25",
-      "obs": "Orman, iki su kıyısı ve küçük bir açıklık. Yaklaşınca seçilmiş oduncu kampının beyaz konturu koyu ağaçların içinden okunuyor. Sınır çizgisi ile dünyanın geri kalanı arasında ne kadar kontrast gerektiğini incele.",
+      "obs": "Orman, iki su kıyısı ve küçük bir açıklık. Yaklaşınca seçilmiş oduncu kampının beyaz konturu koyu ağaçların içinden okunuyor.",
       "shots": [
         "video/oynanis-play-1.jpg",
         "video/oynanis-play-2.jpg",
@@ -307,7 +283,7 @@
       "name": "Tiny Glade",
       "title": "Cozy Cluttered Fairy Town in Tiny Glade • No Commentary • Gameplay",
       "window": "02:00–02:42",
-      "obs": "Açık taş şerit, kavisli su kenarı ve çiçekler. Kamera yaklaşınca döşeme birleşimleri beliriyor. Geri çekilince ağaç grupları ile su yüzeyi ayrılıyor. Odak için yalnız malzeme geçişini ve ölçek ilişkisini al.",
+      "obs": "Açık taş şerit, kavisli su kenarı ve çiçekler. Kamera yaklaşınca döşeme birleşimleri beliriyor. Geri çekilince ağaç grupları ile su yüzeyi ayrılıyor.",
       "shots": [
         "video/oynanis-g-1.jpg",
         "video/oynanis-g-2.jpg",
