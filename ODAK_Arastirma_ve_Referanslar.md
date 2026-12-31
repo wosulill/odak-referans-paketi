@@ -2,15 +2,15 @@
 
 **Tarih:** 1 Ocak 2027 · **Kapsam:** Altı GPT-6.2 Astra Ultra araştırma ajanı + bağımsız proje incelemesi.
 
-**Amaç:** Yeni bir kodlama modeline, hazır 3B dünyayı gerçek, huzurlu ve oynanabilir bir odak oyununa dönüştürecek somut referanslar vermek. Bu dosya bir geliştirme planıdır; oyuna henüz değişiklik uygulanmadı, testler çalıştırılmadı.
+**Amaç:** Yeni bir kodlama modeline, hazır 3B dünyayı gerçek, huzurlu ve oynanabilir bir odak oyununa dönüştürecek somut referanslar vermek. Bu dosya bağlam ve ilham arşividir; önerilen fikirler ve teknik yaklaşımlar zorunlu değildir. Mevcut proje incelendi, ancak oyuna henüz değişiklik uygulanmadı. Geliştirici kendi yaratıcı ve mimari kararlarını vermekte özgürdür.
 
-## 1. Önce mevcut projeyi koru
+## 1. Mevcut proje bağlamı
 
 Güncel `Sources/` kaynak ağacı, `Sources/BENIOKU.md` ve Vadi önizlemesi temel girdilerdir. Bu deponun eski `camp/` ve `Odak-Kamp.html` prototipini tarihsel referans olarak koru; güncel Vadi kaynakları yoksa bunları eski kamp dosyalarıyla karıştırma.
 
 **Doğrudan incelenen kanıt:**
 - `main.js` Three.js kullanıyor; varsayılan giriş `preview()` fonksiyonuna yönleniyor. Önizleme sahnesi gerçek ekonomi, kayıt veya köylü AI sistemi değil.
-- `Vadi önizlemesi.html` içindeki Three.js sürüm işareti **r176**; dosyada Three.js lisans bildirimi de var. Motoru değiştirip sıfırdan başlama. İlk derleme denemesinde r176 uyumluluğunu esas al; kesin bağımlılıkları doğrula.
+- `Vadi önizlemesi.html` içindeki Three.js sürüm işareti **r176**; dosyada Three.js lisans bildirimi de var. Bu mevcut başlangıç noktasıdır; bağımlılık ve uygulama tercihlerini proje incelemesine göre belirle.
 - `core/renderer.js` özel gölge, su yansıması, HDR/MSAA, AO, bloom ve DoF hattı içeriyor. `q.pr, q.msaa, q.shadow, q.ao, q.bloom, q.dof, q.refl, q.reflSize` zaten var; `shEvery` ile gölge yenileme sıklığı ayarlanıyor. Kalite modu mevcut tasarıma bağlanmalı.
 - `build/catalog.js` 13 yapı türü + konak yükseltmesi; ilk beş tür ve fiyat korunur: çadır 30, ahşap ev 60, tarla 60, kuyu 45, değirmen 120. `Building.setProg(p)` yerleşik ve gölge/aksesuar görünürlüğüyle ilişkili. `geo.js` geometrik parçaların doğuş sırasını saklıyor.
 - `life/people.js` hazır köylü kadrosu, ad/iş/ölçek, 18 kemikli IK, `play(fn, opts)`, `take(slot, geo)`, `drop()`, `update(dt, env)` arayüzlerini sağlıyor; `poses.js` yürüyüş, taşıma, çekiç, biçme, çay, oturma, kitap okuma gibi hareketleri zaten barındırıyor. Yeni animasyonları çizmeden bunları bağla.
@@ -21,7 +21,7 @@ Güncel `Sources/` kaynak ağacı, `Sources/BENIOKU.md` ve Vadi önizlemesi teme
 - [Three.js r176](https://github.com/mrdoob/three.js/releases/tag/r176)
 - [esbuild: bundle ve legal comments](https://esbuild.github.io/api/#bundle) — yeni derleme alternatifi; mevcut olmayan build.mjs'nin içeriğinin kanıtı değildir.
 
-## 2. Tek cümlelik tasarım hedefi
+## 2. Tasarım ilhamı
 
 > Sen çalışırken vadi sessizce yaşar. Sen mola verdiğinde vadi de mola verir. Birikimin, geriye dönüp baktığında görebildiğin bir köydür.
 
@@ -59,7 +59,7 @@ Sekme gizlendiğinde duraklatma, mevcut README kuralıdır. Başlatmadan önce a
 | [Foundation – geliştirici basın kiti](https://www.polymorph.games/presskit/) | İhtiyaca göre doğal yollar ve konut/çalışma hayatı; görsel olarak okunabilir şehir. |
 | [UNESCO çay kültürü](https://ich.unesco.org/en/RL/culture-of-cay-tea-a-symbol-of-identity-hospitality-and-social-interaction-01685) | Çay, sosyal buluşma ve misafirlik çağrışımı; köyün mola sistemi için kültürel referans. |
 
-**Önerilen mimari:** WalkableGrid, JobBoard, VillagerState, Reservations, TrailField. Izgara mevcut BOUNDS'dan hesaplanır; sekiz yön varsa köşe kesme engeli ve diagonal maliyet. Pozitif, sınırlı maliyet indirimi (ör. aşınmış yol 1 maliyet, normal yol 1,2); gerçek geçişte iz, su ve yapı içlerinde asla iz yok. Tek bir rastgelelik tohumu ile tekrar üretilebilir simülasyon. Bir iş yalnız tek köylüye rezerve edilir; varış/başarısızlık/iptal durumunda rezervasyon bırakılır. İş ve animasyon seçimini ayrı tut, yaklaşma hızını gerçek yürüme hızıyla bağla.
+**Olası mimari:** WalkableGrid, JobBoard, VillagerState, Reservations, TrailField. Izgara mevcut BOUNDS'dan hesaplanır; sekiz yön varsa köşe kesme engeli ve diagonal maliyet. Pozitif, sınırlı maliyet indirimi (ör. aşınmış yol 1 maliyet, normal yol 1,2); gerçek geçişte iz, su ve yapı içlerinde asla iz yok. Tek bir rastgelelik tohumu ile tekrar üretilebilir simülasyon. Bir iş yalnız tek köylüye rezerve edilir; varış/başarısızlık/iptal durumunda rezervasyon bırakılır. İş ve animasyon seçimini ayrı tut, yaklaşma hızını gerçek yürüme hızıyla bağla.
 
 **İmza sahne — İkinci Bardak:** Mola başladığında bir komşu söğüt altında boş tabureye ikinci çayı bırakır. Bir diğeri gelir ve oturur; tekrar eden buluşmaların yolunda patika belirir. Oyuncudan tıklama istemez. Odakta gösterilen zorunlu olay yok, gerçek durumu dışında kart üretmez.
 
@@ -133,28 +133,5 @@ Sekme gizlendiğinde duraklatma, mevcut README kuralıdır. Başlatmadan önce a
 **Tasarım:** Rakkas başlıklarda, Nunito fiyat/kalan süre/işlevsel metinde; Türkçe karakterler, yerel gömülen ve lisanslı fontlar, gerektiğinde sistem yazı tipi. Tam ekran canvas üzerinde gerçek HTML kontrolleri. Mağaza, günlük, gökyüzü ve ayarlar bir dokunuş; panel kapanınca klavye odağı açan düğmeye döner. Aksesuarları seçince ad/durum gösterebilirsin; hiçbir zorunlu okuma odak sürerken çıkmaz.
 
 **Ses:** Nehir, rüzgâr, kuş, odun ve çay fincanı için özgün veya lisansı açık ses efektleri. Başka oyunun müziğini/efektini indirme ya da taklit etme; kaynak ve lisansları kaydet. Müzik şart değil. Ses seviyesi ve her katman gönüllü, varsayılan sessiz veya kullanıcı tercihi. Saz animasyonu müzik üretmeyi gerektirmez.
-
-## 9. Öncelik sırası ve ilk test sahnesi
-
-| Öncelik | Çıkış koşulu |
-|---|---|
-| P0 | İndirilebilir bağımsız oyun derlemesi; eski önizleme ve stüdyo parametreleri korunur. |
-| P1 | Zaman, emek, kayıt, eski kayıt aktarımı, demo ayrımı, erişilebilir odak UI gerçekten çalışır. |
-| P2 | Tek evin bütün döngüsü: hayalet → onay → iş → taşıma/çekiç → tamamlanma → yükle → söküm. |
-| P3 | A*, köprünün açılması, iş/mola durumları, gerçek patika aşınması ve İkinci Bardak. |
-| P4 | Üç kalite modu; gece, kış/sonbahar, yağmur ve gerçek tablet doğrulaması. |
-| P5 | Vadi Postası, Söğüt Ayracı, özgün sesler, daha fazla yapı ve yaşam. |
-
-**Kabul testleri özet:**
-- 59 sn aktif + 120 sn gizli = 0 emek; 1 sn daha = 1. Yenilemede ikinci ödeme yok. Ayrı kayıt anahtarları; demo 400 emek gerçek süreye yazılmaz.
-- Eski konum (2,-4) → (3,-6); ikinci yüklemede tekrar ölçeklenmez. Bozuk kayıt kaybedilmez, kullanıcıya geri kazanım sunulur.
-- 60 emeklik ev: onayda 60 azalır, çift onayda tekrar azalmaz; iptal 0, söküm bir kez +30. Yetersiz emek, su/çarpışma ve sınır yerleştirmesi reddedilir. Kaydet/yüklede hayalet iki binaya dönüşmez.
-- İki karşı uçtan 10'ar kişi tek dar köprüden geçer; sınırsız bekleme ve çakışma yok. Tek tabureye yalnız bir kişi. Kapatılan rotaya tekrar yol verilmez; eski iz söner, su/duvara iz yazılmaz.
-- 25 dakikalık odak boyunca zorunlu tıklama, modal, ödül sesi ve oyun içi zaman baskısı sıfır. Oyun dışındaki bir hafta, kazanılmış emek veya binayı azaltmaz.
-- Aynı sabit kamera ile öğlen/gece, sonbahar/kış, açık/yağmurlu/sisli, köprü/iskele, kuyu, beyaz kollardaki gölge testleri. 360 px genişlik ve gri tonlamada ana odaklar okunur.
-- Gerçek Android tablette aynı rota: üç × 60 sn, 10 sn ısınma; başlangıç hedefi p95 kare aralığı ≤35 ms, p99 ≤67 ms. Gerçek cihaz yoksa “ölçülmedi” de, performans başarısı iddia etme.
-- Temiz profil ve uçak modu: dış ağ isteği olmadan oyun açılmalı; JSON içe/dışa aktarımı sonrası süre, binalar, ayarlar eşleşmeli.
-- Dokunma: 10× iki parmaktan teke geçiş, 10× menüye dokun, hareket ortasında ekran döndürme, uygulama değişimi; yanlış yerleştirme/kitlenen kamera yok.
-- Var olmayan bir binanın tamamlanması kartpostala yazılmaz; gerçek olaylar tekrarlanabilir seed ve kayıtla desteklenir.
 
 **Yaratıcı referansların kullanım sınırı:** Kaynaklardaki oyun görseli, model, doku, müzik ve marka yalnızca tasarım prensibi referansıdır; yeniden üretme veya kopyalama izni sayılmaz. Özgün varlıkları ve lisans belgelerini koru. Açık lisanslı bir kaynak kullanılacaksa her varlığın lisansı ayrıca doğrulansın. Araştırma ve öneriler doğrulanmış web kaynaklarına dayanır; bu projede uygulanıp ölçülmüş sonuçlar değildir.
