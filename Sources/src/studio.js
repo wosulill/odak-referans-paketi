@@ -1,0 +1,6 @@
+// Geliştirme görünümü: ?studio ile bütün yapılar yan yana
+import * as T from 'three'; import { TYPES, Building } from './build/catalog.js'; import { heightAt } from './world/layout.js'; import { stamp, ground, drawLamps } from './world/ground.js';
+export function studio(scene, P) {
+  const L = []; const list = (P.get('list') || '0,1,1u,2,3,4,5,6,8,9,11,12').split(','); const cols = +(P.get('cols') || 4), gx = +(P.get('gx') || 5), gz = +(P.get('gz') || 5); const lamps = [];
+  list.forEach((s, i) => { const u = s.endsWith('u'), n = parseInt(s), x = ((i % cols) - (cols - 1) / 2) * gx + +(P.get('ox') || 6), z = (Math.floor(i / cols) - .5) * gz + +(P.get('oz') || 0), b = new Building(n, x, heightAt(x, z), z, +(P.get('rot') || 0), i + +(P.get('seed') || 0), u ? 1 : 0, scene); b.setProg(+(P.get('prog') || 1)); b.lit = b.litT = P.has('lit') ? 1 : 0; if (b.dyn.cu) b.dyn.cu.uGrow.value = +(P.get('grow') || 1); stamp(2, x, z, .6, 1, { hx: b.m.hx, hz: b.m.hz, soft: .7 }); stamp(1, x, z, .9, .62, { hx: b.m.hx * .8, hz: b.m.hz * .8, soft: .9 }); b.tick(.01, { t: 1, focus: 0, date: new Date() }); for (const l of b.m.lamps) { const w = b.world([l[0], l[2]]); lamps.push({ x: w[0], z: w[1], r: l[3], k: l[4], c: [1, .6, .24] }); } L.push(b); }); ground.upload(); drawLamps(lamps); return L;
+}
