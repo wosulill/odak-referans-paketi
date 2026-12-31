@@ -1,0 +1,138 @@
+[
+  {
+    "code": "dorf",
+    "id": 1455840,
+    "name": "Dorfromantik",
+    "dev": "Toukana Interactive",
+    "url": "https://store.steampowered.com/app/1455840/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_28a4ed0adc9079992219fe444bc29022f8b4ff8c.1920x1080.jpg?t=1786951108",
+    "title": "Full Release Teaser",
+    "trailer": 256884298,
+    "times": [
+      10,
+      12,
+      14
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/1455840/458823/ac7809c6d534d75ad7a2f836becd64d298565fb2/1750691002/hls_264_master.m3u8?t=1651132744",
+    "file": "ref/dorf.jpg"
+  },
+  {
+    "code": "timber",
+    "id": 1062090,
+    "name": "Timberborn",
+    "dev": "Mechanistry",
+    "url": "https://store.steampowered.com/app/1062090/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1062090/154bdaa6fc267e89d57592015268f8c0b59924e1/ss_154bdaa6fc267e89d57592015268f8c0b59924e1.1920x1080.jpg?t=1788438437",
+    "title": "Timberborn 1.0 Trailer",
+    "trailer": 257300985,
+    "times": [
+      42,
+      43,
+      44
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/1062090/857145118/5c2bed5443fd7c5a70df4d799c0980721fe0608a/1773135103/hls_264_master.m3u8?t=1773329860",
+    "file": "ref/timber.jpg"
+  },
+  {
+    "code": "foundation",
+    "id": 690830,
+    "name": "Foundation",
+    "dev": "Polymorph Games",
+    "url": "https://store.steampowered.com/app/690830/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690830/ss_2a8289eaca31fa5b81f379b42c47010bb8070f15.1920x1080.jpg?t=1797348380",
+    "title": "Foundation Launch Trailer | 1.0 Out Now!",
+    "trailer": 257093555,
+    "times": [
+      23.6,
+      24.4,
+      24.8
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/690830/820861/47e6d00f391a4f5e61573aca6da4936fccadc720/1750571324/hls_264_master.m3u8?t=1738335665",
+    "file": "ref/foundation.jpg"
+  },
+  {
+    "code": "settlers",
+    "id": 2750080,
+    "name": "The Settlers: New Allies",
+    "dev": "Ubisoft Düsseldorf",
+    "url": "https://store.steampowered.com/app/2750080/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2750080/ss_e6746b0ffc267dcace7db5a65556355028e5932f.1920x1080.jpg?t=1747657424",
+    "title": "Trailer",
+    "trailer": 257005241,
+    "times": [
+      27.6,
+      28.8,
+      30
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/2750080/669989/4af4f1114ccbe49636bbbd73d1c1df986936ca2a/1750896683/hls_264_master.m3u8?t=1709939423",
+    "file": "ref/settlers.jpg"
+  },
+  {
+    "code": "tiny",
+    "id": 2198150,
+    "name": "Tiny Glade",
+    "dev": "Pounce Light",
+    "url": "https://store.steampowered.com/app/2198150/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2198150/ss_6a8c7a510715796a659bd9fd828cc02cf73e11de.1920x1080.jpg?t=1797256555",
+    "title": "Tiny Glade Gameplay Trailer - Future Games Show at Gamescom 2023",
+    "trailer": 256965562,
+    "times": [
+      12,
+      13,
+      16
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/2198150/600423/b629270d984cd6a711148ec9c3307bb254e6ba48/1750809548/hls_264_master.m3u8?t=1692820872",
+    "file": "ref/tiny.jpg"
+  },
+  {
+    "code": "town",
+    "id": 1291340,
+    "name": "Townscaper",
+    "dev": "Oskar Stålberg",
+    "url": "https://store.steampowered.com/app/1291340/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1291340/ss_ef8284a0132ff40e34d4a87c4c122070458091c8.1920x1080.jpg?t=1797531434",
+    "title": "All-platforms Trailer",
+    "trailer": 256860389,
+    "times": [
+      15,
+      15.5,
+      16.5
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/1291340/416922/fbb024484b669300410db25714ee8e68e61adf1c/1750669622/hls_264_master.m3u8?t=1636905169",
+    "file": "ref/town.jpg"
+  },
+  {
+    "code": "islands",
+    "id": 1046030,
+    "name": "ISLANDERS",
+    "dev": "Coatsink, GrizzlyGames, Stage Clear Studios",
+    "url": "https://store.steampowered.com/app/1046030/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1046030/ss_8c62b14de6d60916ff35a50000596bff79fadd71.1920x1080.jpg?t=1760689653",
+    "title": "ISLANDERS Launch Trailer",
+    "trailer": 256747111,
+    "times": [
+      30,
+      31,
+      32
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/1046030/216622/d02a1df208e4cecba36a634443123b8d04fbf621/1750609556/hls_264_master.m3u8?t=1554320824",
+    "file": "ref/islands.jpg"
+  },
+  {
+    "code": "mini",
+    "id": 1127500,
+    "name": "Mini Motorways",
+    "dev": "Dinosaur Polo Club",
+    "url": "https://store.steampowered.com/app/1127500/",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127500/d34e19a7ab782516e7cfba7b01daaf02b8388e27/ss_d34e19a7ab782516e7cfba7b01daaf02b8388e27.1920x1080.jpg?t=1796092230",
+    "title": "Release Trailer",
+    "trailer": 256843552,
+    "times": [
+      36,
+      36.3,
+      36.6
+    ],
+    "hls": "https://video.akamai.steamstatic.com/store_trailers/1127500/386119/97e4169058f8c22dc461de5a994d29f050b1ef4b/1750624352/hls_264_master.m3u8?t=1626792750",
+    "file": "ref/mini.jpg"
+  }
+]

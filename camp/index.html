@@ -1,0 +1,600 @@
+﻿<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Odak · Söğüt Vadisi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #fff9df;
+      font: 15px system-ui;
+      background: #304837;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    header,
+    footer,
+    aside,
+    #hint {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      justify-content: space-between;
+    }
+    footer,
+    #hint {
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 96vw;
+    }
+    section,
+    button,
+    footer,
+    #hint {
+      background: #192f2bee;
+      border: 1px solid #ffffff30;
+      box-shadow: 0 4px 16px #122e2526;
+      border-radius: 18px;
+      padding: 12px 18px;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      font: 600 14px system-ui;
+      white-space: nowrap;
+    }
+    button:hover {
+      filter: brightness(1.18);
+    }
+    b {
+      font: bold 23px Georgia;
+    }
+    small {
+      display: block;
+      color: #fbd797;
+      font: 600 11px system-ui;
+      letter-spacing: 1.2px;
+    }
+    aside {
+      right: 16px;
+      top: 34%;
+      flex-direction: column;
+    }
+    aside button {
+      padding: 9px;
+      width: 48px;
+      font-size: 20px;
+    }
+    footer button,
+    .gold {
+      background: #ffcf76;
+      color: #302515;
+      border-radius: 12px;
+    }
+    footer {
+      padding: 8px;
+    }
+    #time {
+      font: bold 20px monospace;
+      padding: 6px;
+    }
+    #hint {
+      bottom: 102px;
+      white-space: nowrap;
+      font-size: 13px;
+      text-align: center;
+    }
+    #shop {
+      display: none;
+      position: fixed;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 96vw);
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 9px;
+    }
+    #shop button {
+      flex: 1;
+      padding: 10px;
+    }
+    #shop button.active {
+      outline: 2px solid gold;
+    }
+    #shop.open {
+      display: flex;
+    }
+    #shop.open ~ #hint {
+      bottom: 250px;
+    }
+    @media (max-width: 650px) {
+      header {
+        inset: 6px 6px auto;
+        gap: 3px;
+      }
+      section,
+      button {
+        padding: 9px;
+        font-size: 12px;
+      }
+      b {
+        font-size: 16px;
+      }
+      small {
+        letter-spacing: 0;
+        font-size: 10px;
+      }
+      footer {
+        gap: 3px;
+      }
+      #time {
+        font-size: 16px;
+      }
+      #hint {
+        white-space: normal;
+        width: max-content;
+      }
+      aside {
+        right: 6px;
+      }
+    }
+  </style>
+  <header>
+    <section><small>ODAK / İLK KAMP</small><b>Söğüt Vadisi</b></section>
+    <section id="balance"></section>
+    <button id="mode"></button>
+  </header>
+  <aside>
+    <button onclick="zoom(1.2)">＋</button><button onclick="zoom(.83)">−</button
+    ><button id="light" title="Gün ışığını değiştir">☀</button>
+  </aside>
+  <footer>
+    <span id="time"></span><button id="start"></button
+    ><button id="build">İnşa et</button>
+  </footer>
+  <section id="shop"></section>
+  <div id="hint"></div>
+  <script src="three.js"></script>
+  <script>
+    const T = THREE,
+      scene = new T.Scene(),
+      cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 120),
+      r = new T.WebGLRenderer({ antialias: true });
+    document.body.append(r.domElement);
+    r.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = T.PCFShadowMap;
+    let scale = 1;
+    function zoom(k) {
+      scale = Math.min(2.2, Math.max(0.85, scale * k));
+      let w = Math.max(10, (8 * innerWidth) / innerHeight) / scale,
+        h = (w * innerHeight) / innerWidth;
+      Object.assign(cam, { left: -w, right: w, top: h, bottom: -h });
+      cam.updateProjectionMatrix();
+      r.setSize(innerWidth, innerHeight);
+    }
+    cam.position.set(9, 21, 27);
+    cam.lookAt(0, 0, 0);
+    onresize = () => zoom(1);
+    zoom(1);
+    const sun = new T.DirectionalLight(0xffe3aa, 2),
+      sky = new T.HemisphereLight(0xfff8ee, 0x98a9ba, 1.7);
+    sun.position.set(-9, 14, 5);
+    sun.castShadow = true;
+    Object.assign(sun.shadow.camera, {
+      left: -16,
+      right: 16,
+      top: 16,
+      bottom: -16,
+    });
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.bias = -0.0004;
+    scene.add(sun, sky);
+    const group = (p, x = 0, z = 0, y = 0) => {
+        let g = new T.Group();
+        p.add(g);
+        g.position.set(x, y, z);
+        return g;
+      },
+      box = new T.BoxGeometry(),
+      ball = new T.DodecahedronGeometry(1),
+      cone = new T.ConeGeometry(1, 1, 8),
+      disk = new T.CylinderGeometry(1, 1, 1, 12),
+      mats = {};
+    function part(p, c, x, y, z, a, b, d, geo = box) {
+      let o = new T.Mesh(
+        geo,
+        (mats[c] ??= new T.MeshStandardMaterial({
+          color: c,
+          flatShading: true,
+        })),
+      );
+      p.add(o);
+      o.position.set(x, y, z);
+      o.scale.set(a, b, d);
+      o.castShadow = o.receiveShadow = true;
+      return o;
+    }
+    let seed = 53;
+    function rand() {
+      return (seed = (seed * 16807) % 2147483647) / 2147483647;
+    }
+    const wood = 0x834932,
+      cream = 0xffde9f,
+      red = 0xb5492d,
+      river = (z) => -5 + 1.45 * Math.sin(z * 0.55),
+      trees = [],
+      ripples = [],
+      mills = [],
+      folk = [],
+      flame = [];
+    const ground = part(scene, 0x93bc59, 0, -0.16, 0, 80, 0.3, 80);
+    for (let [w, c, y] of [
+      [3.35, 0xe6c68b, 0],
+      [2.8, 0x39b8bf, 0.02],
+      [2, 0x299cae, 0.04],
+    ]) {
+      let geo = new T.PlaneGeometry(w, 80, 1, 400);
+      geo.rotateX(-Math.PI / 2);
+      let pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++)
+        pos.setX(i, pos.getX(i) + river(pos.getZ(i)));
+      part(scene, c, 0, y, 0, 1, 1, 1, geo).castShadow = false;
+    }
+    for (let i = -100; i < 100; i++) {
+      let z = i * 0.4,
+        x = river(z);
+      if (rand() < 0.55)
+        ripples.push(
+          part(
+            scene,
+            0xb2f1de,
+            x + rand() * 1.6 - 0.8,
+            0.07,
+            z,
+            0.45,
+            0.01,
+            0.032,
+          ),
+        );
+    }
+    for (let i = 0; i < 660; i++) {
+      let x = rand() * 40 - 20,
+        z = rand() * 36 - 18,
+        s = 0.55 + rand() * 0.8;
+      if (
+        Math.abs(x - river(z)) < 1.8 ||
+        Math.hypot(x * 0.89, z) < 7.4 ||
+        trees.some(([a, b]) => Math.hypot(x - a, z - b) < 1.12)
+      )
+        continue;
+      trees.push([x, z]);
+      let g = group(scene, x, z);
+      trees.at(-1).model = g;
+      g.scale.setScalar(s);
+      part(g, wood, 0, 0.45, 0, 0.21, 0.9, 0.21);
+      if (rand() < 0.68) {
+        for (let j = 0; j < 3; j++)
+          part(
+            g,
+            [0x20634c, 0x2a8257, 0x54a45b][j],
+            0,
+            1 + j * 0.48,
+            0,
+            0.83 - j * 0.15,
+            1.38,
+            0.83 - j * 0.15,
+            cone,
+          );
+      } else
+        part(
+          g,
+          rand() < 0.6 ? 0x83ac35 : 0xe4a33d,
+          0,
+          1.45,
+          0,
+          0.83,
+          1,
+          0.83,
+          ball,
+        );
+    }
+    const grass = [];
+    for (let i = 0; i < 430; i++) {
+      let x = rand() * 24 - 12,
+        z = rand() * 20 - 10;
+      if (Math.abs(x - river(z)) < 1.7) continue;
+      grass.push(
+        part(
+          scene,
+          i % 7 ? 0x739e40 : 0xffeda2,
+          x,
+          0.045,
+          z,
+          0.055,
+          0.1,
+          0.06,
+          ball,
+        ),
+      );
+    }
+    for (let i = 0; i < 56; i++) {
+      let z = rand() * 22 - 11,
+        x = river(z) + (i % 2 ? 1 : -1) * 1.42,
+        s = 0.1 + rand() * 0.28;
+      part(scene, 0x92958a, x, 0.06, z, s, s * 0.7, s, ball);
+    }
+    part(scene, 0xc89b60, 0, 0.01, 0, 1.85, 0.04, 1.85, disk);
+    for (let i = 0; i < 12; i++) {
+      let a = i * 0.524;
+      part(
+        scene,
+        0x716459,
+        0.65 * Math.cos(a),
+        0.11,
+        0.65 * Math.sin(a),
+        0.2,
+        0.17,
+        0.19,
+        ball,
+      );
+    }
+    for (let i = 0; i < 7; i++) {
+      let f = part(
+        scene,
+        i % 2 ? 0xffbe24 : 0xff5411,
+        0.27 * Math.sin(i),
+        0.46,
+        0.26 * Math.cos(i),
+        0.24,
+        1,
+        0.25,
+        cone,
+      );
+      f.material.emissive.set(f.material.color);
+      flame.push(f);
+    }
+    let fire = new T.PointLight(0xff892a, 12, 6);
+    fire.position.y = 1.1;
+    scene.add(fire);
+    for (let i = 0; i < 3; i++) {
+      let g = group(scene);
+      part(g, [red, 0x225187, cream][i], 0, 0.39, 0, 0.35, 0.42, 0.25);
+      part(g, 0xf0aa72, 0, 0.73, 0, 0.32, 0.32, 0.32);
+      part(g, wood, 0, 0.89, 0, 0.38, 0.14, 0.36);
+      part(g, 0x563632, 0, 0.1, 0, 0.25, 0.2, 0.2);
+      folk.push(g);
+    }
+    const names = ["Çadır", "Ahşap ev", "Tarla", "Kuyu", "Değirmen"],
+      prices = [30, 60, 60, 45, 120];
+    const buildings = [];
+    function place([n, x, z]) {
+      let g = group(scene, x, z);
+      buildings.push(g);
+      part(g, 0xcda166, 0, 0.035, 0, 1.88, 0.07, 1.88);
+      if (n === 2) {
+        for (let i = -3; i <= 3; i++) {
+          part(g, wood, i * 0.25, 0.09, 0, 0.2, 0.1, 1.8);
+          for (let j = -3; j <= 3; j++)
+            part(
+              g,
+              0xfabb39,
+              i * 0.25,
+              0.23,
+              j * 0.25,
+              0.095,
+              0.23,
+              0.09,
+              ball,
+            );
+        }
+        return;
+      }
+      if (n === 0) {
+        part(
+          g,
+          cream,
+          0,
+          1.04,
+          0,
+          1.4,
+          2,
+          1.4,
+          new T.ConeGeometry(1, 1, 4, Math.PI / 4),
+        );
+        part(g, 0x482b20, 0, 0.52, 0.74, 0.52, 1.1, 0.32, cone);
+        for (let side of [-1, 1])
+          part(g, wood, side * 0.47, 1, 0.49, 0.06, 2.42, 0.06).rotation.set(
+            -0.46,
+            0,
+            side * 0.43,
+          );
+        part(g, red, 0, 2, 0, 0.22, 0.31, 0.22, cone);
+        return;
+      }
+      if (n === 3) {
+        part(g, 0x98887c, 0, 0.36, 0, 0.7, 0.65, 0.7, disk);
+        part(g, 0x285056, 0, 0.7, 0, 0.49, 0.04, 0.49, disk);
+        for (let a of [-0.55, 0.55]) part(g, wood, a, 1, 0, 0.12, 1.2, 0.12);
+      } else {
+        part(g, n === 4 ? cream : 0xb96b3a, 0, 0.8, 0, 1.55, 1.6, 1.5);
+        part(g, wood, -0.27, 0.55, 0.76, 0.48, 1, 0.08);
+        part(g, 0xffdb75, 0.42, 0.98, 0.76, 0.38, 0.42, 0.08);
+        if (n === 1) part(g, wood, 0.51, 2, 0, 0.29, 1, 0.31);
+      }
+      for (let a of [-1, 1])
+        part(g, red, a * 0.49, 1.86, 0, 1.28, 0.17, 1.96).rotation.z =
+          -a * 0.64;
+      if (n === 4) {
+        let hub = group(g, 0, 1.07, 1.58);
+        mills.push(hub);
+        for (let i = 0; i < 4; i++) {
+          let arm = group(hub);
+          arm.rotation.z = (i * Math.PI) / 2;
+          part(arm, wood, 0, 0.66, 0, 0.1, 1.32, 0.09);
+          part(arm, cream, 0.1, 0.91, 0.04, 0.28, 0.87, 0.07);
+        }
+      }
+    }
+    const demo = location.hash === "#deneme",
+      key = "odakCamp1" + demo,
+      saved = localStorage.getItem(key),
+      data = JSON.parse(saved || "null") || {
+        ms: 0,
+        list: [],
+      };
+    if (demo) data.initial ??= saved ? 350 : 400;
+    let since = 0,
+      selected = -1,
+      phase = 0;
+    const elapsed = () =>
+        data.ms + (since ? Math.max(0, Date.now() - since) : 0),
+      money = () =>
+        Math.floor(elapsed() / 60000) +
+        (demo ? data.initial : 0) -
+        (data.spent || 0) -
+        data.list.reduce((s, [n]) => s + prices[n], 0);
+    let resetting = false;
+    if (demo) {
+      const reset = document.createElement("button");
+      reset.textContent = "Sıfırla";
+      reset.style.cssText = "position:fixed;left:16px;top:102px";
+      reset.onclick = () => {
+        if (!confirm("Deneme köyündeki tüm ilerleme silinsin mi? 400 emekle yeniden başlayacaksın. Asıl köyün korunacak.")) return;
+        resetting = true;
+        localStorage.removeItem(key);
+        location.reload();
+      };
+      document.body.append(reset);
+    }
+    function save() {
+      if (resetting) return;
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+    function pause() {
+      data.ms = elapsed();
+      since = 0;
+      save();
+      update();
+    }
+    onpagehide = pause;
+    document.onvisibilitychange = () => {
+      if (document.hidden) pause();
+    };
+    setInterval(() => {
+      if (since) {
+        data.ms = elapsed();
+        since = Date.now();
+        save();
+      }
+      update();
+    }, 1000);
+    function update() {
+      let s = Math.floor(elapsed() / 1000);
+      time.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+        .map((x) => String(x).padStart(2, "0"))
+        .join(":");
+      balance.innerHTML =
+        "<small>" +
+        (demo ? "DENEME" : "EMEK") +
+        "</small><b>" +
+        money() +
+        " ✦</b>";
+      start.textContent = since ? "Duraklat" : "Odaklan";
+    }
+    start.onclick = () => {
+      if (since) pause();
+      else {
+        since = Date.now();
+        update();
+      }
+      if (!ghost)
+        hint.textContent = since
+          ? "Her dakika 1 emek · Sekme gizlenirse süre durur"
+          : "Çalışman kaydedildi";
+    };
+    mode.textContent = demo ? "Köyüme dön" : "Deneme köyü";
+    mode.onclick = () => {
+      pause();
+      location.hash = demo ? "" : "deneme";
+      location.reload();
+    };
+    hint.textContent = demo
+      ? "400 emekle başla · İnşa et menüsünden yapı seç"
+      : "İlk çadır için 30 dakika çalış veya deneme köyüne geç";
+    data.list.forEach(place);
+    update();
+    build.onclick = () => {
+      cancelAction();
+      shop.classList.toggle("open");
+      selected = -1;
+      for (let b of shop.children) b.className = "";
+      hint.textContent = shop.classList.contains("open")
+        ? "Bir yapı seç"
+        : "Her dakika 1 emek";
+    };
+    names.forEach((name, n) => {
+      let b = document.createElement("button");
+      b.innerHTML = name + "<small>" + prices[n] + " ✦</small>";
+      shop.append(b);
+      b.onclick = () => {
+        for (let k of shop.children) k.className = "";
+        selected = -1;
+        if (money() < prices[n]) {
+          hint.textContent = prices[n] - money() + " emek daha gerekiyor";
+          return;
+        }
+        selected = n;
+        shop.classList.remove("open");
+        b.className = "active";
+        beginPreview(n);
+        action("Vazgeç", () => {
+          cancelAction();
+          notice("İşlem iptal edildi");
+        });
+      };
+    });
+  </script>
+  <script src="village.js"></script>
+  <script>
+    initVillage();
+    light.onclick = () => {
+      phase = (phase + 1) % 3;
+      light.textContent = ["◷", "☀", "☾"][phase];
+      if (!ghost) hint.textContent = ["Yerel saat", "Gündüz", "Gece"][phase];
+    };
+    light.textContent = "◷";
+    function draw(ms) {
+      let t = ms * 0.001,
+        h = new Date().getHours(),
+        night = phase === 2 || (!phase && (h < 7 || h >= 19));
+      sun.intensity = night ? 0.2 : 2;
+      sky.intensity = night ? 0.68 : 1.65;
+      sky.color.set(night ? 0x829dfb : 0xfff8ee);
+      fire.intensity = (night ? 22 : 6) + Math.sin(12 * t);
+      tick(ms);
+      flame.forEach((f, i) => (f.scale.y = 0.98 + 0.36 * Math.sin(9 * t + i)));
+      mills.forEach((g) => (g.rotation.z = t * 0.57));
+      ripples.forEach(
+        (o, i) => (o.scale.x = 0.36 + 0.22 * Math.sin(t * 2 + i)),
+      );
+      r.render(scene, cam);
+      requestAnimationFrame(draw);
+    }
+    draw(0);
+  </script>
+</html>
